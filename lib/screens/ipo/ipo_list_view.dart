@@ -7,8 +7,13 @@ import '../../widgets/ipo_details_sheet.dart';
 
 class IPOListView extends StatefulWidget {
   final String title;
+  final String searchQuery;
 
-  const IPOListView({super.key, required this.title});
+  const IPOListView({
+    super.key, 
+    required this.title,
+    this.searchQuery = '',
+  });
 
   @override
   State<IPOListView> createState() => _IPOListViewState();
@@ -149,10 +154,18 @@ class _IPOListViewState extends State<IPOListView> {
               }
 
               final ipos = snapshot.data!;
-              final filteredIpos = boardFilter == null 
+              var filteredIpos = boardFilter == null 
                   ? ipos 
                   : ipos.where((ipo) => 
                       ipo.isMainBoard == (boardFilter == 'MAINBOARD')).toList();
+              
+              // Apply search filter if search query is not empty
+              if (widget.searchQuery.isNotEmpty) {
+                filteredIpos = filteredIpos.where((ipo) =>
+                    ipo.cleanName.toLowerCase().contains(widget.searchQuery.toLowerCase()) ||
+                    ipo.details.toLowerCase().contains(widget.searchQuery.toLowerCase())
+                ).toList();
+              }
                   
               if (filteredIpos.isEmpty) {
                 return Center(

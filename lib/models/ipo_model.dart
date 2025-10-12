@@ -1,12 +1,14 @@
 class IPOModel {
   final String companyId;
   final String name;
-  final String details; // allotted / ongoing / upcoming
+  final String details;
   final String priceRange;
   final String gmp;
   final String subscription;
   final String date;
-  final String type; // upcoming / ongoing / allotted
+  final String type;
+  final String startDate;
+  final bool isMainBoard;
 
   IPOModel({
     required this.companyId,
@@ -17,18 +19,23 @@ class IPOModel {
     required this.subscription,
     required this.date,
     required this.type,
+    required this.startDate,
+    required this.isMainBoard,
   });
 
   factory IPOModel.fromJson(Map<String, dynamic> json) {
+    final name = json['name'] ?? 'Unknown IPO';
     return IPOModel(
       companyId: json['companyid'] ?? '',
-      name: json['name'] ?? 'Unknown IPO',
+      name: name,
       details: json['details'] ?? '',
       priceRange: json['priceRange'] ?? 'No price',
       gmp: json['gmp'] ?? 'No GMP',
       subscription: json['subscription'] ?? 'No subscription',
       date: json['date'] ?? 'No date',
       type: json['type'] ?? 'Unknown',
+      startDate: json['start_dt'] ?? '',
+      isMainBoard: name.toLowerCase().contains('mainboard'),
     );
   }
 }

@@ -44,8 +44,20 @@ class _IPOListViewState extends State<IPOListView> {
               ipo: ipo,
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Selected ${ipo.name}")),
+                  SnackBar(
+                    content: Text(
+                      "Selected ${ipo.name}",
+                      style: const TextStyle(color: Colors.white), // ✅ text color
+                    ),
+                    backgroundColor: Colors.lightBlue, // ✅ background color
+                    behavior: SnackBarBehavior.floating, // optional (nice floating style)
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12), // rounded corners
+                    ),
+                    duration: const Duration(seconds: 2), // how long it stays visible
+                  ),
                 );
+
               },
             );
           },

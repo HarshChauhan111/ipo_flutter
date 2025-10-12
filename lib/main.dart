@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'screens/bottom_nav.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await dotenv.load(fileName: ".env");
+    debugPrint('Environment variables loaded successfully');
+    debugPrint('API_BASE_URL: ${dotenv.env['API_BASE_URL']}');
+  } catch (e) {
+    debugPrint('Error loading .env file: $e');
+  }
   runApp(const MyApp());
 }
 

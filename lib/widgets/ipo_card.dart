@@ -58,7 +58,7 @@ class IPOCard extends StatelessWidget {
 
                         // Company (separate line)
                         Text(
-                          ipo.company,
+                          ipo.type,
                           style: TextStyle(
                             fontSize: 14,
                             color: Colors.grey[700],
@@ -67,7 +67,7 @@ class IPOCard extends StatelessWidget {
 
                         // Time (separate line)
                         Text(
-                          ipo.time,
+                          ipo.date,
                           style: TextStyle(
                             fontSize: 13,
                             color: Colors.grey[600],
@@ -86,8 +86,8 @@ class IPOCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildInfoColumn("Price Range", ipo.price_range),
-                  _buildInfoColumn("GMP", ipo.gmp),
+                  _buildInfoColumn("Price Range", ipo.priceRange),
+                  _buildInfoColumn("GMP",ipo.gmp),
                   _buildInfoColumn("Subscription", ipo.subscription),
                 ],
               ),
@@ -112,8 +112,9 @@ class IPOCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
+            color: heading == "GMP" ? Colors.green : Colors.black,
             fontWeight: FontWeight.bold,
           ),
         ),

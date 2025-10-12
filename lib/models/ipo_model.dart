@@ -1,28 +1,34 @@
 class IPOModel {
+  final String companyId;
   final String name;
-  final String company;
-  final String time;
-  final String price_range;
+  final String details; // allotted / ongoing / upcoming
+  final String priceRange;
   final String gmp;
   final String subscription;
+  final String date;
+  final String type; // upcoming / ongoing / allotted
 
   IPOModel({
+    required this.companyId,
     required this.name,
-    required this.company,
-    required this.time,
-    required this.price_range,
+    required this.details,
+    required this.priceRange,
     required this.gmp,
-    required this.subscription
+    required this.subscription,
+    required this.date,
+    required this.type,
   });
 
   factory IPOModel.fromJson(Map<String, dynamic> json) {
     return IPOModel(
+      companyId: json['companyid'] ?? '',
       name: json['name'] ?? 'Unknown IPO',
-      company: json['company'] ?? 'No company',
-      time: json['time']?? 'No time',
-      price_range: json['price_range']?? 'No price',
-      gmp: json['gmp']?? 'No GMP',
-      subscription: json['subscription']??'No subscription'
+      details: json['details'] ?? '',
+      priceRange: json['priceRange'] ?? 'No price',
+      gmp: json['gmp'] ?? 'No GMP',
+      subscription: json['subscription'] ?? 'No subscription',
+      date: json['date'] ?? 'No date',
+      type: json['type'] ?? 'Unknown',
     );
   }
 }

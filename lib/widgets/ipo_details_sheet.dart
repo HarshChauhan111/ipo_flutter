@@ -29,7 +29,7 @@ class IPODetailsSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      ipo.name,
+                      ipo.cleanName,
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,

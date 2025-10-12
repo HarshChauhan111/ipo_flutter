@@ -23,6 +23,11 @@ class IPOModel {
     required this.isMainBoard,
   });
 
+  String get cleanName {
+    String n = name.replaceAll('(MAINBOARD)', '').replaceAll('(BSE SME)', '').trim();
+    return n;
+  }
+
   factory IPOModel.fromJson(Map<String, dynamic> json) {
     final name = json['name'] ?? 'Unknown IPO';
     return IPOModel(

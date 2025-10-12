@@ -23,31 +23,34 @@ class IPOCard extends StatelessWidget {
           child: Column(
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // ✅ Leading Circle Avatar
+                  // Leading Circle Avatar
                   CircleAvatar(
                     radius: 24,
+                    backgroundColor: ipo.isMainBoard 
+                        ? Colors.blue.withValues(alpha: 0.1)
+                        : Colors.orange.withValues(alpha: 0.1),
                     child: Text(
-                      ipo.name.isNotEmpty ? ipo.name[0] : "?",
-                      style: const TextStyle(
+                      ipo.cleanName.isNotEmpty ? ipo.cleanName[0] : "?",
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.indigo,
+                        color: ipo.isMainBoard ? Colors.blue : Colors.orange,
                       ),
                     ),
                   ),
 
                   const SizedBox(width: 12),
 
-                  // ✅ Details Section
+                  // Details Section
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // IPO Name
                         Text(
-                          ipo.name,
+                          ipo.cleanName,
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -56,16 +59,31 @@ class IPOCard extends StatelessWidget {
 
                         const SizedBox(height: 4),
 
-                        // Company (separate line)
-                        Text(
-                          ipo.type,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[700],
+                        // Board Type
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ipo.isMainBoard
+                                ? Colors.blue.withValues(alpha: 0.1)
+                                : Colors.orange.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            ipo.isMainBoard ? 'MAINBOARD' : 'BSE SME',
+                            style: TextStyle(
+                              color: ipo.isMainBoard ? Colors.blue : Colors.orange,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
 
-                        // Time (separate line)
+                        const SizedBox(height: 4),
+
+                        // Date
                         Text(
                           ipo.date,
                           style: TextStyle(

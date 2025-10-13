@@ -12,13 +12,21 @@ class IPOService {
     return url;
   }
 
+  String get allotmentCheckUrl {
+    final url = dotenv.env['ALLOTMENT_CHECK_URL'];
+    if (url == null || url.isEmpty) {
+      throw Exception('ALLOTMENT_CHECK_URL not found in environment variables');
+    }
+    return url;
+  }
+
   Future<List<IPOModel>> fetchIPOs(String tab) async {
     final response = await http.get(Uri.parse(baseUrl));
 
     if (response.statusCode == 200) {
       final List data = jsonDecode(response.body);
 
-      print("🔹 Raw API data: $data");
+      
 
       // ✅ Normalize tab name
       String apiType = "";
@@ -45,6 +53,54 @@ class IPOService {
       throw Exception("Failed to load IPOs (status: ${response.statusCode})");
     }
   }
+
+  // Future<Map<String, dynamic>> checkAllotment(String pan) async {
+
+
+
+  //   final response = await http.post(
+  //     Uri.parse(allotmentCheckUrl),
+  //     body: {'pan': pan}
+  //   );
+
+  //   if (response.statusCode == 200) {
+  //     return jsonDecode(response.body);
+  //   } else {
+  //     throw Exception("Failed to check allotment (status: ${response.statusCode})");
+  //   }
+  // }
+
+//   Future<dynamic> checkAllotment(String pan) async {
+//   final response = await http.post(
+//     Uri.parse(allotmentCheckUrl),
+//     body: {'pan': pan},
+//   );
+
+//   if (response.statusCode == 200) {
+//     return jsonDecode(response.body);
+//   } else {
+//     throw Exception("Failed to check allotment (status: ${response.statusCode})");
+//   }
+// }
+
+
+//   Future<dynamic> checkAllotment(String pan) async {
+//   print("📤 Sending to API: $pan");
+
+//   final response = await http.post(
+//     Uri.parse(allotmentCheckUrl),
+//     body: {'pan': pan},
+//   );
+
+//   print("📥 Raw API Response (${response.statusCode}): ${response.body}");
+
+//   if (response.statusCode == 200) {
+//     return jsonDecode(response.body);
+//   } else {
+//     throw Exception("Failed to check allotment (status: ${response.statusCode})");
+//   }
+// }
+
+
+  
 }
-
-

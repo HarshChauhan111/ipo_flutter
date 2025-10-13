@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/ipo_model.dart';
+import '../services/pan_service.dart';
+import '../screens/ipo/allotment_result_page.dart';
 
 class IPODetailsSheet extends StatelessWidget {
   final IPOModel ipo;
@@ -75,17 +77,42 @@ class IPODetailsSheet extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
-                  // TO DO: Implement action
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isAllotted
-                            ? 'Check allotment for ${ipo.name}'
-                            : 'Apply for ${ipo.name} IPO',
+                onPressed: () async {
+                  if (isAllotted) {
+                    final panService = PANService();
+                    final pans = await panService.getPANs();
+                    
+                    if (!context.mounted) return;
+                    
+                    if (pans.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Please add a PAN first to check allotment'),
+                        ),
+                      );
+                      return;
+                    }
+
+                    // Navigate directly to result page
+
+                    if (context.mounted) {
+                      // Navigate to result page to check all PANs
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => AllotmentResultPage(
+                            companyName: ipo.cleanName,
+                          ),
+                        ),
+                      );
+                    }
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Apply for ${ipo.cleanName} IPO'),
                       ),
-                    ),
-                  );
+                    );
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.all(16),

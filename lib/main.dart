@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 import 'screens/bottom_nav.dart';
+import 'services/background_service.dart';
+import 'services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,6 +14,13 @@ Future<void> main() async {
   } catch (e) {
     debugPrint('Error loading .env file: $e');
   }
+
+  // Initialize notifications
+  await NotificationService.initialize();
+
+  // Initialize background service
+  await BackgroundService.initialize();
+
   runApp(const MyApp());
 }
 
@@ -41,7 +51,7 @@ class MyApp extends StatelessWidget {
           selectedItemColor: Colors.lightBlue,
           unselectedItemColor: Colors.black54,
         ),
-        tabBarTheme: const TabBarTheme(
+        tabBarTheme: const TabBarThemeData(
           labelColor: Colors.white,
           unselectedLabelColor: Colors.black54,
           indicatorColor: Colors.lightBlue,

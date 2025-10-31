@@ -123,7 +123,7 @@ class _IPOListViewState extends State<IPOListView> {
                     child: Switch(
                       value: boardFilter == 'BSE SME',
                       onChanged: (value) => _setFilter(value ? 'BSE SME' : 'MAINBOARD'),
-                      activeColor: Colors.orange,
+                      activeThumbColor: Colors.orange,
                       activeTrackColor: Colors.orange.withValues(alpha: 0.3),
                       inactiveThumbColor: Colors.blue,
                       inactiveTrackColor: Colors.blue.withValues(alpha: 0.3),
